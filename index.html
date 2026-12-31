@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Шоҳмат — Классик Ёғоч Шахмат | Telegram Mini App</title>
+  <meta name="description" content="Telegram учун чиройли ёғоч шахмат ўйини: икки кишилик онлайн, ақлли бот ва Monetag реклама бонуслари." />
+  <meta name="theme-color" content="#24160e" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d2415'/%3E%3Cpath d='M29 9h6v5h5v6h-5v6c6 1 10 6 9 13l-2 10h6v6H16v-6h6l-2-10c-1-7 3-12 9-13v-6h-5v-6h5V9z' fill='%23f0ce88'/%3E%3C/svg%3E" />
+
+  <!-- Official Telegram WebApp SDK (required for safe areas & Monetag telegram_id) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Typography with crisp Cyrillic support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!--
+    OPTIONAL: You can also paste your Monetag SDK tag directly here instead of using .env:
+    <script src="//libtl.com/sdk.js" data-zone="YOUR_ZONE_ID" data-sdk="show_YOUR_ZONE_ID"></script>
+  -->
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Subtle warm wooden studio ambience -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- ======================= HOME / LOBBY SCREEN ======================= -->
+    <section id="screen-lobby" class="screen active" aria-label="Асосий меню">
+      <header class="lobby-header">
+        <div class="brand-lockup">
+          <div class="brand-mark" id="brand-king-icon" aria-hidden="true"></div>
+          <div>
+            <h1 class="brand-title">ШОҲМАТ</h1>
+            <p class="brand-sub">Классик ёғоч шахмат</p>
+          </div>
+        </div>
+        <button id="btn-sound-lobby" class="icon-btn" type="button" title="Овоз" aria-label="Овозни ёқиш ёки ўчириш">
+          <span class="sound-icon">🔊</span>
+        </button>
+      </header>
+
+      <!-- Profile strip -->
+      <div class="profile-bar">
+        <div class="profile-left">
+          <div class="avatar-circle" id="lobby-avatar">Ў</div>
+          <div class="profile-info">
+            <div class="profile-name" id="lobby-name">Ўйинчи</div>
+            <div class="profile-meta">
+              <span class="meta-rating">🏅 <strong id="lobby-rating">1200</strong></span>
+              <span class="meta-sep">•</span>
+              <span class="meta-online"><span class="online-dot"></span><span id="lobby-online">1</span> онлайн</span>
+            </div>
+          </div>
+        </div>
+        <button id="btn-coin-badge" class="coin-pill" type="button" title="Реклама кўриб танга олиш">
+          <span class="coin-icon">🪙</span>
+          <span id="lobby-coins">50</span>
+          <span class="coin-plus">+</span>
+        </button>
+      </div>
+
+      <!-- Mini decorative wooden board hero preview -->
+      <div class="hero-board-wrap">
+        <div class="wood-frame hero-frame">
+          <div id="mini-preview-board" class="mini-board" aria-hidden="true"></div>
+        </div>
+        <div class="hero-caption">2 кишилик онлайн • Ақлли бот • Рейтинг</div>
+      </div>
+
+      <!-- Primary mode selection -->
+      <main class="mode-list">
+        <button id="btn-open-online" class="mode-card mode-primary" type="button">
+          <div class="mode-icon">🌐</div>
+          <div class="mode-text">
+            <span class="mode-title">Онлайн ўйин (2 кишилик)</span>
+            <span class="mode-desc">Дўстингизни таклиф қилинг ёки тасодифий рақиб топинг</span>
+          </div>
+          <span class="mode-arrow">›</span>
+        </button>
+
+        <button id="btn-open-bot" class="mode-card" type="button">
+          <div class="mode-icon">🤖</div>
+          <div class="mode-text">
+            <span class="mode-title">Ботга қарши ўйнаш</span>
+            <span class="mode-desc">Осон, Ўрта ва Қийин даражалар</span>
+          </div>
+          <span class="mode-arrow">›</span>
+        </button>
+
+        <button id="btn-start-local" class="mode-card" type="button">
+          <div class="mode-icon">👥</div>
+          <div class="mode-text">
+            <span class="mode-title">Бир телефонда (2 киши)</span>
+            <span class="mode-desc">Ёнма-ён ўтириб дўст билан ўйнанг</span>
+          </div>
+          <span class="mode-arrow">›</span>
+        </button>
+      </main>
+
+      <!-- Secondary utility row -->
+      <div class="lobby-footer-actions">
+        <button id="btn-open-leaderboard" class="util-btn" type="button">🏆 Рейтинг</button>
+        <button id="btn-watch-bonus-ad" class="util-btn util-gold" type="button">🎁 +50 танга (Реклама)</button>
+      </div>
+
+      <div class="monetag-status-line" id="monetag-status-line">
+        <span class="status-dot"></span>
+        <span id="monetag-status-text">Monetag реклама тизими текширилмоқда...</span>
+      </div>
+    </section>
+
+    <!-- ======================= GAME SCREEN ======================= -->
+    <section id="screen-game" class="screen" aria-label="Шахмат тахтаси">
+      <header class="game-topbar">
+        <button id="btn-back-lobby" class="icon-btn" type="button" title="Меню" aria-label="Асосий менюга қайтиш">←</button>
+        <div class="game-mode-pill" id="game-mode-pill">Ботга қарши</div>
+        <div class="topbar-right">
+          <button id="btn-flip-board" class="icon-btn" type="button" title="Тахтани буриш" aria-label="Тахтани буриш">⇅</button>
+          <button id="btn-sound-game" class="icon-btn" type="button" title="Овоз" aria-label="Овоз">
+            <span class="sound-icon">🔊</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Opponent bar -->
+      <div class="player-bar" id="player-bar-top">
+        <div class="pb-left">
+          <div class="pb-avatar" id="top-avatar">Б</div>
+          <div class="pb-info">
+            <div class="pb-name-row">
+              <span class="pb-name" id="top-name">Бот (Ўрта)</span>
+              <span class="pb-rating" id="top-rating"></span>
+            </div>
+            <div class="pb-captured" id="top-captured"></div>
+          </div>
+        </div>
+        <div class="pb-clock" id="top-clock">05:00</div>
+      </div>
+
+      <!-- Status banner (turn / check / thinking) -->
+      <div class="status-strip" id="status-strip">
+        <span class="turn-dot" id="turn-dot"></span>
+        <span id="status-text">Оқлар юради</span>
+        <span id="room-code-chip" class="room-chip hidden"></span>
+      </div>
+
+      <!-- Main carved wooden chessboard -->
+      <div class="board-stage">
+        <div class="wood-frame board-frame" id="board-frame">
+          <div class="coords-file coords-top" id="coords-top" aria-hidden="true"></div>
+          <div class="board-middle-row">
+            <div class="coords-rank coords-left" id="coords-left" aria-hidden="true"></div>
+            <div class="chess-board" id="chess-board" role="grid" aria-label="Шахмат тахтаси">
+              <svg id="hint-arrow-layer" class="hint-arrow-layer" viewBox="0 0 800 800" aria-hidden="true"></svg>
+            </div>
+            <div class="coords-rank coords-right" id="coords-right" aria-hidden="true"></div>
+          </div>
+          <div class="coords-file coords-bottom" id="coords-bottom" aria-hidden="true"></div>
+        </div>
+
+        <!-- Floating emoji reaction -->
+        <div id="floating-reaction" class="floating-reaction hidden" aria-live="polite"></div>
+      </div>
+
+      <!-- Self player bar -->
+      <div class="player-bar player-self" id="player-bar-bottom">
+        <div class="pb-left">
+          <div class="pb-avatar self-av" id="bottom-avatar">С</div>
+          <div class="pb-info">
+            <div class="pb-name-row">
+              <span class="pb-name" id="bottom-name">Сиз</span>
+              <span class="pb-rating" id="bottom-rating"></span>
+            </div>
+            <div class="pb-captured" id="bottom-captured"></div>
+          </div>
+        </div>
+        <div class="pb-clock" id="bottom-clock">05:00</div>
+      </div>
+
+      <!-- Move history strip -->
+      <div class="moves-ticker" id="moves-ticker" aria-label="Юришлар тарихи">
+        <span class="moves-empty">Юришлар бу ерда кўринади...</span>
+      </div>
+
+      <!-- In-game action & rewarded-ad toolbar -->
+      <div class="game-controls">
+        <button id="btn-hint" class="ctrl-btn ctrl-ad" type="button">
+          <span class="ctrl-icon">💡</span>
+          <span class="ctrl-label">Маслаҳат</span>
+        </button>
+        <button id="btn-undo" class="ctrl-btn ctrl-ad" type="button">
+          <span class="ctrl-icon">↩️</span>
+          <span class="ctrl-label">Ортга</span>
+        </button>
+        <button id="btn-extra-time" class="ctrl-btn ctrl-ad" type="button">
+          <span class="ctrl-icon">⏱️</span>
+          <span class="ctrl-label">+30 сек</span>
+        </button>
+        <button id="btn-draw" class="ctrl-btn" type="button">
+          <span class="ctrl-icon">🤝</span>
+          <span class="ctrl-label">Дуранг</span>
+        </button>
+        <button id="btn-resign" class="ctrl-btn ctrl-danger" type="button">
+          <span class="ctrl-icon">🏳️</span>
+          <span class="ctrl-label">Таслим</span>
+        </button>
+      </div>
+
+      <!-- Online quick emoji reactions -->
+      <div class="reactions-bar hidden" id="reactions-bar">
+        <button type="button" class="react-btn" data-emoji="👏">👏</button>
+        <button type="button" class="react-btn" data-emoji="🔥">🔥</button>
+        <button type="button" class="react-btn" data-emoji="😮">😮</button>
+        <button type="button" class="react-btn" data-emoji="😄">😄</button>
+        <button type="button" class="react-btn" data-emoji="🤝">🤝</button>
+        <button type="button" class="react-btn" data-emoji="⏳">⏳</button>
+      </div>
+
+      <!-- Non-intrusive Monetag reward banner bar -->
+      <button id="btn-inline-ad" class="inline-ad-strip" type="button">
+        <span class="ad-tag">РЕКЛАМА</span>
+        <span class="ad-strip-text">Қисқа реклама кўринг ва <strong>+25 танга</strong> олинг</span>
+        <span class="ad-strip-cta">Кўриш ›</span>
+      </button>
+    </section>
+
+    <!-- ======================= MODALS ======================= -->
+
+    <!-- Online Setup Modal -->
+    <div id="modal-online" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="online-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="online-modal-title">🌐 Онлайн ўйин</h2>
+          <button class="modal-close" data-close="modal-online" type="button" aria-label="Ёпиш">✕</button>
+        </div>
+
+        <label class="field-label">Вақт чегараси</label>
+        <div class="seg-group" id="online-time-group">
+          <button type="button" class="seg-btn" data-val="180">3 мин</button>
+          <button type="button" class="seg-btn active" data-val="300">5 мин</button>
+          <button type="button" class="seg-btn" data-val="600">10 мин</button>
+          <button type="button" class="seg-btn" data-val="0">Чексиз</button>
+        </div>
+
+        <div class="modal-stack">
+          <button id="btn-find-match" class="btn-primary-wood" type="button">⚡ Тасодифий рақиб топиш</button>
+          <button id="btn-create-room" class="btn-secondary-wood" type="button">🏠 Дўст учун хона яратиш</button>
+        </div>
+
+        <div class="divider-label"><span>ёки код орқали қўшилинг</span></div>
+        <div class="join-row">
+          <input id="input-room-code" class="code-input" type="text" maxlength="6" placeholder="МАС: A7K9P2" autocomplete="off" />
+          <button id="btn-join-room" class="btn-join" type="button">Кириш</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Waiting Room Modal -->
+    <div id="modal-waiting" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card centered">
+        <div class="modal-header">
+          <h2 id="waiting-title">Рақиб кутилмоқда...</h2>
+          <button id="btn-cancel-wait" class="modal-close" type="button" aria-label="Бекор қилиш">✕</button>
+        </div>
+        <div class="spinner-wood" aria-hidden="true"></div>
+        <p class="modal-sub" id="waiting-desc">Ушбу код ёки ҳаволани дўстингизга юборинг:</p>
+        <div id="waiting-code-box" class="big-code-box hidden">------</div>
+        <div class="modal-stack">
+          <button id="btn-share-tg" class="btn-primary-wood hidden" type="button">📨 Telegram да дўстга юбориш</button>
+          <button id="btn-copy-code" class="btn-secondary-wood hidden" type="button">📋 Код / ҳаволани нусхалаш</button>
+          <button id="btn-cancel-wait-bottom" class="btn-ghost-wood" type="button">Бекор қилиш</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bot Setup Modal -->
+    <div id="modal-bot" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bot-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="bot-modal-title">🤖 Ботга қарши</h2>
+          <button class="modal-close" data-close="modal-bot" type="button" aria-label="Ёпиш">✕</button>
+        </div>
+
+        <label class="field-label">Қийинлик даражаси</label>
+        <div class="seg-group" id="bot-level-group">
+          <button type="button" class="seg-btn" data-val="1">Осон</button>
+          <button type="button" class="seg-btn active" data-val="2">Ўрта</button>
+          <button type="button" class="seg-btn" data-val="3">Қийин</button>
+        </div>
+
+        <label class="field-label">Сизнинг рангингиз</label>
+        <div class="seg-group" id="bot-color-group">
+          <button type="button" class="seg-btn active" data-val="w">♔ Оқ</button>
+          <button type="button" class="seg-btn" data-val="random">🎲 Тасодифий</button>
+          <button type="button" class="seg-btn" data-val="b">♚ Қора</button>
+        </div>
+
+        <label class="field-label">Вақт чегараси</label>
+        <div class="seg-group" id="bot-time-group">
+          <button type="button" class="seg-btn" data-val="180">3 мин</button>
+          <button type="button" class="seg-btn active" data-val="300">5 мин</button>
+          <button type="button" class="seg-btn" data-val="600">10 мин</button>
+          <button type="button" class="seg-btn" data-val="0">Чексиз</button>
+        </div>
+
+        <button id="btn-start-bot" class="btn-primary-wood" type="button">♟️ Ўйинни бошлаш</button>
+      </div>
+    </div>
+
+    <!-- Pawn Promotion Modal -->
+    <div id="modal-promotion" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card centered compact">
+        <h3>Пиёдани алмаштириш</h3>
+        <div class="promo-choices" id="promo-choices"></div>
+      </div>
+    </div>
+
+    <!-- Draw Offer Modal -->
+    <div id="modal-draw-offer" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card centered compact">
+        <h3>🤝 Дуранг таклифи</h3>
+        <p class="modal-sub">Рақибингиз дуранг таклиф қилмоқда. Розимисиз?</p>
+        <div class="dual-row">
+          <button id="btn-draw-accept" class="btn-primary-wood" type="button">Қабул қилиш</button>
+          <button id="btn-draw-decline" class="btn-secondary-wood" type="button">Рад этиш</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="modal-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card centered">
+        <div class="trophy-icon" id="gameover-icon">🏆</div>
+        <h2 id="gameover-title">Ғалаба!</h2>
+        <p class="modal-sub" id="gameover-reason">Шоҳ ва мот!</p>
+        <div class="reward-summary" id="gameover-rewards"></div>
+        <div class="modal-stack">
+          <button id="btn-rematch" class="btn-primary-wood" type="button">🔄 Яна ўйнаш</button>
+          <button id="btn-gameover-home" class="btn-secondary-wood" type="button">🏠 Асосий меню</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="modal-leaderboard" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>🏆 Энг яхши ўйинчилар</h2>
+          <button class="modal-close" data-close="modal-leaderboard" type="button" aria-label="Ёпиш">✕</button>
+        </div>
+        <div id="leaderboard-list" class="leaderboard-list">
+          <div class="lb-empty">Юкланмоқда...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monetag Demo Preview Overlay (shown only when MONETAG_ZONE_ID isn't connected yet) -->
+    <div id="ad-demo-overlay" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card centered ad-demo-card">
+        <div class="ad-demo-badge">MONETAG SDK • ТЕСТ РЕКЛАМА</div>
+        <h3 id="ad-demo-title">Monetag Реклама (Тест режими)</h3>
+        <div class="ad-demo-banner">
+          <div class="ad-demo-visual">♟️ <span>Monetag</span></div>
+          <p id="ad-demo-desc">Бонусни олиш учун 5 сония кутинг.</p>
+          <div class="ad-progress-track">
+            <div id="ad-demo-progress-bar" class="ad-progress-fill"></div>
+          </div>
+          <div id="ad-demo-timer" class="ad-demo-timer">5 сек</div>
+        </div>
+        <button id="ad-demo-close" class="btn-primary-wood" type="button" disabled>Кутинг...</button>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/chess-engine.js"></script>
+  <script src="/js/pieces.js"></script>
+  <script src="/js/sound.js"></script>
+  <script src="/js/monetag.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
