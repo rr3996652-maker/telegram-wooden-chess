@@ -423,6 +423,19 @@ html, body {
   line-height: 1.28;
 }
 
+.mode-ad-badge {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(242, 207, 136, 0.16);
+  border: 1px solid rgba(242, 207, 136, 0.42);
+  color: var(--gold-bright);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
 .mode-arrow {
   font-size: 1.45rem;
   color: var(--gold-bright);

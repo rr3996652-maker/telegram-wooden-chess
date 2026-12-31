@@ -123,10 +123,17 @@
 
       const isRewarded = options.mode === 'rewarded';
       const durationSec = isRewarded ? 5 : 4;
-      titleEl.textContent = isRewarded ? 'Monetag Реклама (Тест режими)' : 'Ўйин орасидаги реклама (Тест)';
+      const interstitialTitles = {
+        mode_online: 'Онлайн ўйин олдидан реклама (Тест)',
+        mode_bot: 'Ботга қарши ўйин олдидан реклама (Тест)',
+        mode_local: 'Бир телефонда ўйин олдидан реклама (Тест)'
+      };
+      titleEl.textContent = isRewarded
+        ? 'Monetag Реклама (Тест режими)'
+        : (interstitialTitles[options.requestVar] || 'Ўйин орасидаги реклама (Тест)');
       descEl.textContent = isRewarded
         ? `Бонусни олиш учун ${durationSec} сония кутинг. Ҳақиқий Monetag Zone ID уланганда бу ерда Monetag рекламаси чиқади.`
-        : 'Ушбу жойда Monetag In-App Interstitial рекламаси автоматик кўринади (.env га MONETAG_ZONE_ID қўшинг).';
+        : 'Ушбу жойда Monetag In-App Interstitial рекламаси автоматик кўринади (Render Environment га MONETAG_ZONE_ID қўшинг).';
 
       overlay.classList.remove('hidden');
       closeBtn.disabled = true;

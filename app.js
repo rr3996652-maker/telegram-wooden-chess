@@ -1075,18 +1075,27 @@
     $('btn-sound-lobby').addEventListener('click', toggleSound);
     $('btn-sound-game').addEventListener('click', toggleSound);
 
-    // Lobby buttons
-    $('btn-open-online').addEventListener('click', () => {
+    // Lobby buttons (Monetag interstitial ad on all 3 modes: Online, Bot, One Phone)
+    let modeAdBusy = false;
+    const openModeWithAd = async (requestVar, nextAction) => {
+      if (modeAdBusy) return;
+      modeAdBusy = true;
       window.SoundFX.click();
-      showModal('modal-online');
+      try {
+        await window.MonetagAds.showInterstitial(requestVar, true);
+      } finally {
+        modeAdBusy = false;
+      }
+      nextAction();
+    };
+    $('btn-open-online').addEventListener('click', () => {
+      openModeWithAd('mode_online', () => showModal('modal-online'));
     });
     $('btn-open-bot').addEventListener('click', () => {
-      window.SoundFX.click();
-      showModal('modal-bot');
+      openModeWithAd('mode_bot', () => showModal('modal-bot'));
     });
     $('btn-start-local').addEventListener('click', () => {
-      window.SoundFX.click();
-      startLocalGame();
+      openModeWithAd('mode_local', () => startLocalGame());
     });
     $('btn-open-leaderboard').addEventListener('click', openLeaderboard);
 
