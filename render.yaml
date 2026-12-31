@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: telegram-wooden-chess
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: BOT_USERNAME
+        sync: false
+      - key: MONETAG_ZONE_ID
+        sync: false
+      - key: MONETAG_SDK_URL
+        value: https://libtl.com/sdk.js
+      - key: MONETAG_AUTO_ENABLED
+        value: "true"
+      - key: MONETAG_AUTO_FREQUENCY
+        value: "2"
+      - key: MONETAG_AUTO_CAPPING
+        value: "0.1"
+      - key: MONETAG_AUTO_INTERVAL
+        value: "45"
+      - key: MONETAG_AUTO_TIMEOUT
+        value: "20"
+      - key: USE_WEBHOOK
+        value: "false"
